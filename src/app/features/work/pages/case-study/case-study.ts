@@ -25,10 +25,12 @@ export class CaseStudy implements OnDestroy {
 
   readonly slug = input.required<string>();
 
+  /** The project whose slug matches the URL, undefined while loading or for an unknown slug. */
   readonly currentProject = computed(() =>
     this.findProjectBySlug(this.catalog.projects.value() ?? [], this.slug()),
   );
 
+  /** Position of the current project in the list, starting at 1 (e.g. 1 for Opina). */
   readonly projectNumber = computed(
     () =>
       (this.catalog.projects.value() ?? []).findIndex(
@@ -36,19 +38,21 @@ export class CaseStudy implements OnDestroy {
       ) + 1,
   );
 
+  /** Number of the next project, wraps from the last project back to the first. */
   readonly nextProjectNumber = computed(() => {
     const projectCount = (this.catalog.projects.value() ?? []).length;
 
     return (this.projectNumber() % projectCount) + 1;
   });
 
+  /** The project linked in the "Next project" block. */
   readonly nextProject = computed(
     () => (this.catalog.projects.value() ?? [])[this.nextProjectNumber() - 1],
   );
 
   /**
-   * Switches the layout to the minimal variant, and the dark theme, keeps the footer label and the tab title
-   * in sync with the project title and shows the 404 page for an unknown slug.
+   * Switches the layout to the minimal variant and the dark theme, keeps the footer label
+   * and the tab title in sync with the project title and shows the 404 page for an unknown slug.
    */
   constructor() {
     this.layoutVariant.current.set('minimal');
