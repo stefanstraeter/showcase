@@ -104,13 +104,15 @@
           <span class="case-study__next-text">
             <span class="case-study__next-label">
               Next project
-              <span class="case-study__next-number">({{ nextProjectNumber() | number: '2.0-0' }})</span>
+              <span class="case-study__next-number"
+                >({{ nextProjectNumber() | number: '2.0-0' }})</span
+              >
             </span>
             <span class="case-study__next-title">{{ next.title }}</span>
           </span>
         </a>
       }
-      <a class="case-study__all-work" routerLink="/" fragment="work">
+      <a class="case-study__back" routerLink="/" fragment="work">
         <span aria-hidden="true">←</span> Back to portfolio
       </a>
     </nav>

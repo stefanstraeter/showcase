@@ -292,7 +292,7 @@
     letter-spacing: v.$letter-spacing-hero;
   }
 
-  &__all-work {
+  &__back {
     @include m.label;
     justify-self: start;
     color: inherit;
