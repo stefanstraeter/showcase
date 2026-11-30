@@ -154,10 +154,16 @@
     }
   }
 
-  &__text,
-  &__gallery {
+  &__body {
+    display: grid;
+    gap: v.$case-study-section-gap;
+    min-width: 0;
+
     @include m.desktop {
       grid-column: 2;
+      justify-self: end;
+      width: 100%;
+      max-width: v.$case-study-text-max-width;
     }
   }
 
@@ -295,9 +301,6 @@
   &__back {
     @include m.label;
     justify-self: start;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: v.$text-link-line-offset;
 
     @include m.desktop {
       grid-column: 1;

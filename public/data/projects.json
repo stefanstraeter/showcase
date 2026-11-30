@@ -10,7 +10,7 @@
     "caseStudy": {
       "intro": "Opina is a mobile-first survey app. Publish a survey with your own questions, share it and let people vote. Every result bar updates in real time for all visitors, without a reload.",
       "role": "Design & Development",
-      "timeline": "2 weeks",
+      "timeline": "3 weeks",
       "heroImage": {
         "src": "img/opina/hero.webp",
         "alt": "Opina start page with the headline “Collect feedback, unlock ideas.”, a live results card and a grid of active surveys",
@@ -37,13 +37,20 @@
         }
       ],
       "challenge": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Opina was my first Angular project. It started as a poll app from my web development training. The app worked, but I wanted it to stand out, so I redesigned it completely on my own: new colors, new fonts and a token-based design system.",
+        "The functional requirements stayed the same: create surveys with several questions and answers, vote once and see the results. Two parts were tricky for me: the live results with Supabase Realtime, and the create form with a dynamic number of questions and answers, each with its own validation."
       ],
+
       "approach": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "I built the app with Angular, TypeScript and SCSS, split into core services, a survey feature area and shared UI components. SCSS design tokens and mixins keep every page consistent and mobile first.",
+        "The decision I am most proud of is how votes are counted. Instead of reading the current number, adding one and writing it back from the browser, I call a database function that increments the votes directly. Two people voting at the same time cannot overwrite each other.",
+        "When you click an answer, the bars already show a preview. After voting, your own vote leaves the preview as soon as the real number arrives through Realtime, so it is never counted twice."
       ],
+
       "learned": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "The framework itself was the biggest challenge. Signals, Reactive Forms with dynamic form arrays and the component lifecycle were all new to me. Breaking things into small components with clear inputs and outputs helped me understand how data flows.",
+        "Realtime taught me to think about timing: data can arrive from my own request and from the live update, and the app has to stay correct in both cases.",
+        "Next time I would add login and user profiles. Right now, a flag in the browser prevents voting twice, which is easy to get around. With accounts, every vote would belong to a real person."
       ]
     }
   },
@@ -58,7 +65,7 @@
     "caseStudy": {
       "intro": "Kanvera is a project management app built without a framework. Tasks move across a Kanban board, personal work lands in the Inbox, the team is managed in one directory and Pulse shows how the day is going.",
       "role": "Design & Development",
-      "timeline": "4 weeks",
+      "timeline": "7 weeks",
       "heroImage": {
         "src": "img/kanvera/hero.webp",
         "alt": "Kanvera board in dark mode with task cards in four columns: Up next, In progress, Review and Done",
@@ -85,13 +92,21 @@
         }
       ],
       "challenge": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Kanvera started as a group project during my web development training. Without a shared structure, the code became hard to change, so I rebuilt the app on my own from scratch, in plain JavaScript.",
+        "The core was a Kanban board, task details and a sign-in flow with guest access. I added a new design, a light and dark theme, a team page with profile photos and a personal inbox.",
+        "The trickiest part was moving tasks between columns. Native drag and drop works with a mouse, but not reliably on touch devices."
       ],
+
       "approach": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "I organized the code by feature. Each feature has its own folder with managers for UI, services for data and templates for HTML. One entry script starts only what the current page needs.",
+        "The decision I am most proud of is the central state. All data lives in one store, and every change sends an event that the components react to. This keeps the features independent of each other.",
+        "For moving tasks, desktop uses drag and drop, and touch devices get a move button with a small dialog. Both use the same service function. All colors are CSS variables, so switching themes only swaps tokens."
       ],
+
       "learned": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Drag and drop was harder than I expected. After each drop the board renders again, so the listeners have to be set up again. Testing on my phone showed me that touch needs its own solution.",
+        "The biggest lesson was structure. After the chaos in the group version, I planned the folders and the data flow before writing features, which made changes much easier.",
+        "Next time I would plan the data layer earlier. Task changes currently stay in the browser session, so saving to the database and real authentication are the next steps."
       ]
     }
   },
@@ -133,13 +148,21 @@
         }
       ],
       "challenge": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Chunky Pairs is a redesign of a memory game from my frontend training. I rebuilt it with my own Neo-Brutalist design, a local two-player mode, three board sizes and a 10-second timer per turn, using TypeScript, Vite and SCSS without a framework.",
+        "The game logic was harder than it looks. Once two cards are flipped, the board has to lock, the timer has to stop, and the game either scores the pair or flips both cards back and switches players. Timeouts, restart and menu all affect the same timer, so every path had to leave the game in a clean state.",
+        "A second challenge was two visual themes, Retro Arcade and Pastel Punch, that change the whole interface without a separate stylesheet for each."
       ],
+
       "approach": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "I split the app by screen: home, setup, game and result. Each screen has a template for its HTML and a controller for events and flow. A small navigation module renders the screens into one root element, without reloading the page.",
+        "All game data lives in a single typed gameState object that every controller reads from and writes to. That made the flow easier to follow and debug.",
+        "The decision I am most proud of is the theme system. Every color is a CSS custom property, and each theme only redefines those tokens under a data-theme attribute, so a new theme does not require changing any components."
       ],
+
       "learned": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Keeping the turn logic consistent was the hardest part. I solved it with a lock flag in the game state and one place that starts and stops the timer, so every action goes through the same functions.",
+        "I also learned how much design tokens help: refactoring the first theme into tokens made the second one almost free. More generally, small and regular refactoring steps kept the growing codebase manageable.",
+        "Next time I would keep the game state as plain data instead of storing DOM elements, so I could add unit tests for the game rules. I would also pick random card motifs and improve accessibility with labels for screen readers."
       ]
     }
   },
@@ -154,7 +177,7 @@
     "caseStudy": {
       "intro": "Neon City 2065 is a side-scrolling action game that runs in the browser. Fight your way through a dystopian neon metropolis, defeat enemies and survive dynamic combat scenarios in a fully custom-built game engine.",
       "role": "Design & Development",
-      "timeline": "3 weeks",
+      "timeline": "3.5 weeks",
       "heroImage": {
         "src": "img/neon-city-2065/hero.webp",
         "alt": "Pixel art scene in a neon-lit street: the hero on a hoverboard faces a large robot enemy",
@@ -175,13 +198,20 @@
         }
       ],
       "challenge": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "Neon City 2065 was built with vanilla JavaScript and the HTML5 Canvas API during my frontend training. Instead of using one of the course templates, I came up with my own cyberpunk concept and put together the sprites myself.",
+        "Without a framework or game engine, I wrote rendering, movement, gravity, collisions, animations, sound and game states by hand, and the game also had to work on phones with touch controls.",
+        "The hardest part was structure: splitting a game into objects that each have one job and still work together, without everything ending up in one big class."
       ],
+
       "approach": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "The game is built around ES6 classes and modules. DrawableObject and MoveableObject are the base classes for images, sprite animation, gravity and hit detection, and the character, enemies and projectiles extend them. A World class runs the game loop, and separate managers handle collisions, audio, UI and game state.",
+        "I am most proud of the camera. The background is drawn in several layers that move at different speeds, which gives the city depth. The camera follows the character, stops at the edges of the level and shakes briefly when the player is hit."
       ],
+
       "learned": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
+        "The main topic for me was object-oriented programming. At first the World class did too much, and moving collisions, audio, UI and game state into their own managers made the code much easier to read and change.",
+        "The Canvas showed me problems I had not expected: the game ran faster on 120 Hz screens until I added a fixed update interval, Safari flickered until I preloaded all images, and sound on iOS only worked after the first user input.",
+        "Next time I would set up modules and the class structure at the start, check object types with instanceof instead of constructor.name, and restart the game by resetting its state instead of reloading the page."
       ]
     }
   }

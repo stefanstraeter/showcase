@@ -56,45 +56,51 @@
 
     <section class="case-study__section" aria-labelledby="challenge-title">
       <app-section-header number="01" titleId="challenge-title">The challenge</app-section-header>
-      @for (paragraph of project.caseStudy.challenge; track $index) {
-        <p class="case-study__text">{{ paragraph }}</p>
-      }
+      <div class="case-study__body">
+        @for (paragraph of project.caseStudy.challenge; track $index) {
+          <p class="case-study__text">{{ paragraph }}</p>
+        }
+      </div>
     </section>
     <section class="case-study__section" aria-labelledby="approach-title">
       <app-section-header number="02" titleId="approach-title">My approach</app-section-header>
-      @for (paragraph of project.caseStudy.approach; track $index) {
-        <p class="case-study__text">{{ paragraph }}</p>
-      }
-      <p class="case-study__gallery-caption">
-        <span>Fig. 02–{{ project.caseStudy.detailImages.length + 1 | number: '2.0-0' }}</span>
-        <span>
-          <span class="case-study__hint-touch">Swipe →</span>
-          <span class="case-study__hint-mouse">Scroll →</span>
-        </span>
-      </p>
-      <div class="case-study__gallery">
-        @for (image of project.caseStudy.detailImages; track image.src; let i = $index) {
-          <figure class="case-study__figure">
-            <img
-              class="case-study__image"
-              [src]="image.src"
-              [alt]="image.alt"
-              [style.aspect-ratio]="image.aspectRatio"
-              loading="lazy"
-            />
-            <figcaption class="case-study__caption">
-              <span class="case-study__caption-number">Fig. {{ i + 2 | number: '2.0-0' }}</span>
-              <span class="case-study__caption-text">{{ image.caption }}</span>
-            </figcaption>
-          </figure>
+      <div class="case-study__body">
+        @for (paragraph of project.caseStudy.approach; track $index) {
+          <p class="case-study__text">{{ paragraph }}</p>
         }
+        <p class="case-study__gallery-caption">
+          <span>Fig. 02–{{ project.caseStudy.detailImages.length + 1 | number: '2.0-0' }}</span>
+          <span>
+            <span class="case-study__hint-touch">Swipe →</span>
+            <span class="case-study__hint-mouse">Scroll →</span>
+          </span>
+        </p>
+        <div class="case-study__gallery">
+          @for (image of project.caseStudy.detailImages; track image.src; let i = $index) {
+            <figure class="case-study__figure">
+              <img
+                class="case-study__image"
+                [src]="image.src"
+                [alt]="image.alt"
+                [style.aspect-ratio]="image.aspectRatio"
+                loading="lazy"
+              />
+              <figcaption class="case-study__caption">
+                <span class="case-study__caption-number">Fig. {{ i + 2 | number: '2.0-0' }}</span>
+                <span class="case-study__caption-text">{{ image.caption }}</span>
+              </figcaption>
+            </figure>
+          }
+        </div>
       </div>
     </section>
     <section class="case-study__section" aria-labelledby="learned-title">
       <app-section-header number="03" titleId="learned-title">What I learned</app-section-header>
-      @for (paragraph of project.caseStudy.learned; track $index) {
-        <p class="case-study__text">{{ paragraph }}</p>
-      }
+      <div class="case-study__body">
+        @for (paragraph of project.caseStudy.learned; track $index) {
+          <p class="case-study__text">{{ paragraph }}</p>
+        }
+      </div>
     </section>
 
     <nav class="case-study__next" aria-label="Project navigation">
@@ -112,9 +118,9 @@
           </span>
         </a>
       }
-      <a class="case-study__back" routerLink="/" fragment="work">
-        <span aria-hidden="true">←</span> Back to portfolio
-      </a>
+      <app-text-link class="case-study__back" link="/"
+        ><span aria-hidden="true">←</span> Back to portfolio</app-text-link
+      >
     </nav>
   </article>
 }
