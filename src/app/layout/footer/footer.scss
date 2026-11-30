@@ -5,6 +5,11 @@
   display: block;
   background-color: v.$color-background;
   color: v.$color-text;
+
+  &.footer--dark {
+    background-color: v.$color-background-inverse;
+    color: v.$color-text-inverse;
+  }
 }
 
 .footer {
@@ -110,17 +115,17 @@
 
   &__bar--minimal {
     grid-template-columns: 1fr auto;
-    grid-template-areas: 'credit page';
+    grid-template-areas: 'credit page-label';
   }
 
   &__credit,
   &__built,
-  &__page {
+  &__page-label {
     margin: 0;
   }
 
-  &__page {
-    grid-area: page;
+  &__page-label {
+    grid-area: page-label;
     justify-self: end;
   }
 
@@ -154,4 +159,8 @@
       display: none;
     }
   }
+}
+
+:host(.footer--dark) .footer__bar::before {
+  border-top: v.$border-inverse;
 }

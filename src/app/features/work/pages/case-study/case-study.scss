@@ -1,0 +1,307 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+:host {
+  display: block;
+  background-color: v.$color-background-inverse;
+  color: v.$color-text-inverse;
+}
+
+.case-study {
+  @include m.content-width;
+  display: grid;
+  gap: v.$case-study-gap;
+  padding-top: v.$case-study-padding-top;
+  padding-bottom: v.$case-study-padding-bottom;
+
+  @include m.desktop {
+    padding-top: v.$case-study-padding-top-desktop;
+    padding-bottom: v.$case-study-padding-bottom-desktop;
+  }
+
+  &__head {
+    display: grid;
+    gap: v.$case-study-head-gap;
+  }
+
+  &__number {
+    @include m.label;
+    margin: 0;
+    color: v.$color-accent;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: v.$case-study-title-size;
+    line-height: v.$line-height-tight;
+    letter-spacing: v.$letter-spacing-hero;
+  }
+
+  &__intro {
+    max-width: v.$case-study-intro-max-width;
+    margin: 0;
+    font-family: v.$font-display;
+    font-size: v.$case-study-intro-size;
+    line-height: v.$line-height-heading;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: v.$case-study-facts-column-gap;
+    margin: v.$case-study-facts-margin-top 0 0;
+    border-bottom: v.$border-inverse;
+
+    @include m.desktop {
+      grid-template-columns: repeat(4, 1fr);
+      border-top: v.$border-inverse;
+      border-bottom: none;
+    }
+  }
+
+  &__fact {
+    display: grid;
+    align-content: start;
+    gap: v.$case-study-fact-gap;
+    padding-block: v.$case-study-fact-padding-block;
+    border-top: v.$border-inverse;
+
+    @include m.desktop {
+      border-top: none;
+    }
+  }
+
+  &__label {
+    @include m.label;
+    color: v.$color-text-muted-inverse;
+  }
+
+  &__value {
+    margin: 0;
+  }
+
+  &__tech-list,
+  &__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tech-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__tech-item:not(:last-child)::after {
+    content: ',\00a0';
+  }
+
+  &__links {
+    display: grid;
+    justify-items: start;
+    gap: v.$case-study-links-gap;
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__figure--hero &__image {
+    aspect-ratio: v.$case-study-hero-ratio;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: v.$radius-image;
+    background-color: v.$case-study-image-background;
+    border: v.$case-study-image-border;
+  }
+
+  &__caption,
+  &__gallery-caption {
+    @include m.label;
+    display: flex;
+    justify-content: space-between;
+    gap: v.$case-study-caption-gap;
+  }
+
+  &__caption {
+    margin-top: v.$case-study-caption-gap;
+  }
+
+  &__caption-number {
+    color: v.$color-accent;
+  }
+
+  &__section {
+    display: grid;
+    gap: v.$case-study-section-gap;
+    padding-top: v.$case-study-section-padding-top;
+    border-top: v.$border-inverse;
+
+    @include m.desktop {
+      grid-template-columns: 1fr 2fr;
+      column-gap: v.$case-study-column-gap;
+      align-items: start;
+    }
+
+    &:first-of-type {
+      padding-top: v.$case-study-first-section-padding-top;
+      border-top: none;
+    }
+  }
+
+  &__text,
+  &__gallery {
+    @include m.desktop {
+      grid-column: 2;
+    }
+  }
+
+  &__text {
+    max-width: v.$case-study-text-max-width;
+    margin: 0;
+  }
+
+  &__gallery-caption {
+    margin: 0;
+    color: v.$color-text-muted-inverse;
+
+    @include m.desktop {
+      display: none;
+    }
+  }
+
+  &__hint-mouse {
+    display: none;
+  }
+
+  @include m.hover-device {
+    &__hint-touch {
+      display: none;
+    }
+
+    &__hint-mouse {
+      display: inline;
+    }
+  }
+
+  &__gallery {
+    display: flex;
+    align-items: flex-start;
+    gap: v.$case-study-gallery-gap;
+    margin-inline-end: calc(-1 * #{v.$gutter-mobile});
+    padding-bottom: v.$case-study-gallery-scroll-gap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: v.$color-text-muted-inverse transparent;
+
+    @include m.tablet {
+      margin-inline-end: calc(-1 * #{v.$gutter});
+    }
+
+    @include m.desktop {
+      flex-wrap: wrap;
+      margin-inline-end: 0;
+      padding-bottom: 0;
+      overflow-x: visible;
+    }
+  }
+
+  &__gallery &__figure {
+    flex: none;
+    max-width: v.$case-study-detail-max-width-mobile;
+
+    @include m.desktop {
+      max-width: 100%;
+    }
+  }
+
+  &__gallery &__image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: v.$case-study-detail-max-height;
+  }
+
+  &__next {
+    display: grid;
+    gap: v.$case-study-next-gap;
+    margin-top: v.$case-study-next-margin-top;
+
+    @include m.desktop {
+      grid-template-columns: auto 1fr;
+      align-items: end;
+    }
+  }
+
+  &__next-link {
+    display: grid;
+    justify-self: end;
+    justify-items: end;
+    gap: v.$case-study-next-link-gap;
+    color: inherit;
+    text-decoration: none;
+
+    @include m.desktop {
+      grid-column: 2;
+      grid-row: 1;
+      grid-template-columns: auto auto;
+      justify-content: end;
+      align-items: center;
+      column-gap: v.$case-study-next-column-gap;
+    }
+  }
+
+  &__next-image {
+    display: block;
+    width: v.$case-study-next-image-width-mobile;
+    aspect-ratio: v.$case-study-next-image-ratio;
+    object-fit: cover;
+    border: v.$case-study-image-border;
+    border-radius: v.$radius-image;
+    background-color: v.$case-study-image-background;
+
+    @include m.desktop {
+      width: v.$case-study-next-image-width;
+    }
+  }
+
+  &__next-text {
+    display: grid;
+    justify-items: end;
+    gap: v.$case-study-next-text-gap;
+  }
+
+  &__next-label {
+    @include m.label;
+    color: v.$color-text-muted-inverse;
+  }
+
+  &__next-number {
+    color: v.$color-accent;
+  }
+
+  &__next-title {
+    font-family: v.$font-display;
+    font-size: v.$case-study-next-title-size;
+    line-height: v.$line-height-heading;
+    letter-spacing: v.$letter-spacing-hero;
+  }
+
+  &__all-work {
+    @include m.label;
+    justify-self: start;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: v.$text-link-line-offset;
+
+    @include m.desktop {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+}
