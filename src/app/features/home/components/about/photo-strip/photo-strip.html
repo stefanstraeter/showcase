@@ -8,12 +8,18 @@
   </p>
 
   <ul class="photo-strip__list">
-    @for (photo of photos; track photo.alt) {
+    @for (photo of photos; track $index) {
       <li class="photo-strip__item">
-        <figure class="photo-strip__figure" [style.aspect-ratio]="photo.ratio">
-          @if (photo.src) {
-            <img class="photo-strip__image" [src]="photo.src" [alt]="photo.alt" loading="lazy" />
-          }
+        <figure class="photo-strip__figure">
+          <div class="photo-strip__frame" [style.aspect-ratio]="photo.ratio">
+            @if (photo.src) {
+              <img class="photo-strip__image" [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+            }
+          </div>
+          <figcaption class="photo-strip__figcaption">
+            <span class="photo-strip__number">Fig. {{ $index + 2 | number: '2.0-0' }}</span>
+            <span>{{ photo.caption }}</span>
+          </figcaption>
         </figure>
       </li>
     }
