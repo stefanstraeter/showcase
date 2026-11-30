@@ -154,8 +154,11 @@
     }
   }
 
-  &__text,
-  &__gallery {
+  &__body {
+    display: grid;
+    gap: v.$case-study-section-gap;
+    min-width: 0;
+
     @include m.desktop {
       grid-column: 2;
     }
