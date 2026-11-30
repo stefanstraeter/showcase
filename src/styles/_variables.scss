@@ -2,14 +2,12 @@
 // PRIMITIVES
 // ==========================================================================
 
-$white: #ffffff;
 $sand-200: #f6f5f0;
 $sand-200-60: #f6f5f099;
 $sand-200-11: #f6f5f01c;
 $charcoal-800: #2c2e33;
 $charcoal-800-70: #2c2e33b3;
 $charcoal-800-30: #2c2e334d;
-$charcoal-800-11: #2c2e331c;
 $orange-600: #da4818;
 
 // ==========================================================================
@@ -28,7 +26,6 @@ $color-background-inverse: $charcoal-800;
 $color-text-inverse: $sand-200;
 $color-text-muted-inverse: $sand-200-60;
 $color-line-inverse: $sand-200-11;
-$color-decoration: $charcoal-800-11;
 
 // ==========================================================================
 // TYPOGRAPHY
@@ -38,15 +35,9 @@ $font-display: 'Instrument Serif', Georgia, serif;
 $font-body: 'Satoshi', system-ui, sans-serif;
 $font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-$font-weight-thin: 100;
-$font-weight-extra-light: 200;
-$font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
-$font-weight-semibold: 600;
 $font-weight-bold: 700;
-$font-weight-extra-bold: 800;
-$font-weight-black: 900;
 
 $line-height-tight: 0.88;
 $line-height-heading: 1;
@@ -118,6 +109,10 @@ $press-scale: 0.95;
 // COMPONENT
 // ==========================================================================
 
+// --------------------------------------------------------------------------
+// Shared
+// --------------------------------------------------------------------------
+
 // Arrow button
 $arrow-button-size: 3.75rem;
 $arrow-button-size-small: 1.25rem;
@@ -150,6 +145,18 @@ $icon-button-line-offset: 3;
 $icon-button-close-angle: 45deg;
 $icon-button-gap: $space-xs;
 
+// Section header
+$section-header-gap: $space-s;
+
+// Text link
+$text-link-line-height: 1px;
+$text-link-line-offset: 0.2rem;
+$text-link-arrow-size: 0.75em;
+
+// --------------------------------------------------------------------------
+// Layout
+// --------------------------------------------------------------------------
+
 // Header
 $header-height-mobile: 4rem;
 $header-height: 5rem;
@@ -173,20 +180,31 @@ $mobile-menu-item-delay: 0.2s;
 $mobile-menu-item-stagger: 0.08s;
 $mobile-menu-item-shift: 1rem;
 
-// Section header
-$section-header-gap: $space-s;
+// Footer
+$footer-gap: $space-s;
+$footer-padding-top: $space-l;
+$footer-padding-bottom: $space-s;
+$footer-section-padding-top: $space-s;
+$footer-column-gap: $space-l;
+$footer-label-gap: $space-xs;
+$footer-text-size: $text-list-mobile;
+$footer-text-max-width: 24em;
+$footer-link-min-size: 1.75rem;
 
-// About
-$about-padding-top: $space-2xl;
-$about-padding-top-desktop: $space-3xl;
-$about-padding-bottom: $space-xl;
-$about-padding-bottom-desktop: $space-2xl;
-$about-gap: $space-l;
-$about-column-gap: $space-xl;
-$about-text-max-width: 65ch;
-$about-fact-padding-block: $space-s;
-$about-fact-gap: $space-m;
-$about-fact-label-width: 8rem;
+// --------------------------------------------------------------------------
+// Home
+// --------------------------------------------------------------------------
+
+// Hero
+$hero-gap: $space-l;
+$hero-caption-gap: $space-xs;
+$hero-photo-width-mobile: 84%;
+$hero-photo-ratio-mobile: 5 / 4;
+$hero-padding-block: $space-l;
+$hero-padding-block-desktop: $space-xl;
+$hero-photo-width-desktop: calc(#{$text-hero-desktop} * 5);
+$hero-photo-ratio-desktop: 7 / 3;
+$hero-photo-position: center 25%;
 
 // Tools
 $tools-padding-top: $space-2xl;
@@ -218,10 +236,26 @@ $work-hover-shift: $space-m;
 $work-screenshot-ratio: 3 / 2;
 $work-screenshot-border: 1px solid $color-text-inverse;
 $work-preview-width: 22rem;
-$work-preview-offset: 2rem;
-$work-preview-z-index: 10;
 $work-preview-z-index: 99;
 $work-preview-offset: -50%;
+
+// About
+$about-padding-top: $space-2xl;
+$about-padding-top-desktop: $space-3xl;
+$about-padding-bottom: $space-xl;
+$about-padding-bottom-desktop: $space-2xl;
+$about-gap: $space-l;
+$about-column-gap: $space-xl;
+$about-text-max-width: 65ch;
+$about-fact-padding-block: $space-s;
+$about-fact-gap: $space-m;
+$about-fact-label-width: 8rem;
+
+// Photo strip
+$photo-strip-height: clamp(14rem, 25vw, 24rem);
+$photo-strip-gap: $space-s;
+$photo-strip-caption-gap: $space-s;
+$photo-strip-padding-bottom: $space-2xl;
 
 // Contact
 $contact-padding-top: $space-2xl;
@@ -238,65 +272,9 @@ $contact-label-width: 8rem;
 $contact-group-gap: $space-m;
 $contact-link-gap: $space-m;
 
-// Copy email
-
-// Text link
-$text-link-line-height: 1px;
-$text-link-line-offset: 0.2rem;
-$text-link-arrow-size: 0.75em;
-
-// Photo strip
-$photo-strip-height: clamp(14rem, 25vw, 24rem);
-$photo-strip-gap: $space-s;
-$photo-strip-caption-gap: $space-s;
-$photo-strip-padding-bottom: $space-2xl;
-
-// Footer
-$footer-gap: $space-s;
-$footer-padding-top: $space-l;
-$footer-padding-bottom: $space-s;
-$footer-section-padding-top: $space-s;
-$footer-column-gap: $space-l;
-$footer-label-gap: $space-xs;
-$footer-text-size: $text-list-mobile;
-$footer-text-max-width: 24em;
-$footer-link-min-size: 1.75rem;
-
-// Hero
-$hero-gap: $space-l;
-$hero-caption-gap: $space-xs;
-$hero-photo-width-mobile: 84%;
-$hero-photo-ratio-mobile: 5 / 4;
-$hero-padding-block: $space-l;
-$hero-padding-block-desktop: $space-xl;
-$hero-photo-width-desktop: calc(#{$text-hero-desktop} * 5);
-$hero-photo-ratio-desktop: 7 / 3;
-$hero-photo-position: center 25%;
-
-// Legal
-$legal-padding-top: $space-xl;
-$legal-padding-top-desktop: $space-3xl;
-$legal-padding-bottom: $space-2xl;
-$legal-padding-bottom-desktop: $space-3xl;
-$legal-gap: $space-xl;
-$legal-column-gap: $space-xl;
-$legal-intro-gap: $space-s;
-$legal-intro-sticky-top: $space-l;
-$legal-title-size: clamp(3.5rem, 2rem + 4vw, 6rem);
-$legal-switch-gap: $space-m;
-$legal-switch-dimmed-opacity: 0.4;
-$legal-row-gap: $space-xs;
-$legal-row-padding-block: $space-m;
-$legal-label-width: 12.5rem;
-$legal-text-max-width: 62ch;
-
-// Not found
-$not-found-gap: $space-l;
-$not-found-padding-block: $space-2xl;
-$not-found-padding-block-desktop: $space-3xl;
-$not-found-title-size: $text-hero;
-$not-found-text-size: $text-lead;
-$not-found-text-max-width: 18em;
+// --------------------------------------------------------------------------
+// Pages
+// --------------------------------------------------------------------------
 
 // Case study
 $case-study-padding-top: $space-xl;
@@ -335,3 +313,28 @@ $case-study-next-image-width-mobile: 50%;
 $case-study-next-image-width: 16rem;
 $case-study-next-image-ratio: $work-screenshot-ratio;
 $case-study-next-title-size: $text-lead;
+
+// Legal
+$legal-padding-top: $space-xl;
+$legal-padding-top-desktop: $space-3xl;
+$legal-padding-bottom: $space-2xl;
+$legal-padding-bottom-desktop: $space-3xl;
+$legal-gap: $space-xl;
+$legal-column-gap: $space-xl;
+$legal-intro-gap: $space-s;
+$legal-intro-sticky-top: $space-l;
+$legal-title-size: clamp(3.5rem, 2rem + 4vw, 6rem);
+$legal-switch-gap: $space-m;
+$legal-switch-dimmed-opacity: 0.4;
+$legal-row-gap: $space-xs;
+$legal-row-padding-block: $space-m;
+$legal-label-width: 12.5rem;
+$legal-text-max-width: 62ch;
+
+// Not found
+$not-found-gap: $space-l;
+$not-found-padding-block: $space-2xl;
+$not-found-padding-block-desktop: $space-3xl;
+$not-found-title-size: $text-hero;
+$not-found-text-size: $text-lead;
+$not-found-text-max-width: 18em;
