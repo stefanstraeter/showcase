@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, input, OnDestroy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { LayoutVariant } from '@core/services/layout-variant';
 import { PageTitle } from '@core/services/page-title';
@@ -12,7 +12,7 @@ import { TextLink } from '@shared/components/text-link/text-link';
 const NOT_FOUND_PATH = '/404';
 
 @Component({
-  imports: [DecimalPipe, TextLink, SectionHeader],
+  imports: [DecimalPipe, RouterLink, TextLink, SectionHeader],
   selector: 'app-case-study',
   styleUrl: './case-study.scss',
   templateUrl: './case-study.html',
@@ -34,6 +34,16 @@ export class CaseStudy implements OnDestroy {
       (this.catalog.projects.value() ?? []).findIndex(
         (candidate) => candidate.slug === this.slug(),
       ) + 1,
+  );
+
+  readonly nextProjectNumber = computed(() => {
+    const projectCount = (this.catalog.projects.value() ?? []).length;
+
+    return (this.projectNumber() % projectCount) + 1;
+  });
+
+  readonly nextProject = computed(
+    () => (this.catalog.projects.value() ?? [])[this.nextProjectNumber() - 1],
   );
 
   /**

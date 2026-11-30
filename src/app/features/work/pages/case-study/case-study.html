@@ -96,5 +96,21 @@
         <p class="case-study__text">{{ paragraph }}</p>
       }
     </section>
+
+    <nav class="case-study__next" aria-labelledby="next-title">
+      <p class="case-study__next-label" id="next-title">Next project</p>
+      @if (nextProject(); as next) {
+        <a class="case-study__next-link" [routerLink]="['/work', next.slug]">
+          <span class="case-study__next-number">{{ nextProjectNumber() | number: '2.0-0' }}</span>
+          <span class="case-study__next-body">
+            <span class="case-study__next-title">{{ next.title }}</span>
+            <span class="case-study__next-subtitle">{{ next.subtitle }}</span>
+          </span>
+          <svg class="case-study__next-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v17M5 13l7 7 7-7" />
+          </svg>
+        </a>
+      }
+    </nav>
   </article>
 }

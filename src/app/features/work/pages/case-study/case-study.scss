@@ -221,4 +221,80 @@
     max-width: 100%;
     max-height: v.$case-study-detail-max-height;
   }
+
+  &__next {
+    display: grid;
+    gap: v.$case-study-next-gap;
+    margin-top: v.$case-study-next-margin-top;
+  }
+
+  &__next-label {
+    @include m.label;
+    margin: 0;
+    color: v.$color-text-muted-inverse;
+  }
+
+  &__next-link {
+    display: grid;
+    grid-template-columns: v.$case-study-next-number-width 1fr auto;
+    align-items: center;
+    column-gap: v.$case-study-next-column-gap;
+    padding-block: v.$case-study-next-padding-block;
+    border-top: v.$border-inverse;
+    border-bottom: v.$border-inverse;
+    color: inherit;
+    text-decoration: none;
+
+    @include m.desktop {
+      grid-template-columns: v.$case-study-next-number-width-desktop 1fr auto;
+      column-gap: v.$case-study-next-column-gap-desktop;
+    }
+  }
+
+  &__next-number {
+    @include m.display-number;
+    color: v.$color-accent;
+  }
+
+  &__next-body {
+    display: grid;
+  }
+
+  &__next-title {
+    font-family: v.$font-display;
+    font-size: v.$case-study-next-title-size;
+    line-height: v.$line-height-heading;
+  }
+
+  &__next-subtitle {
+    color: v.$color-text-muted-inverse;
+  }
+
+  &__next-arrow {
+    width: v.$case-study-next-arrow-size;
+    height: v.$case-study-next-arrow-size;
+    color: v.$color-accent;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: v.$arrow-button-stroke-width;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(v.$case-study-next-arrow-rotation);
+    transition: transform v.$transition;
+
+    @include m.desktop {
+      width: v.$case-study-next-arrow-size-desktop;
+      height: v.$case-study-next-arrow-size-desktop;
+    }
+  }
+
+  &__next-link:focus-visible &__next-arrow {
+    transform: rotate(v.$case-study-next-arrow-rotation) translateY(v.$case-study-next-hover-shift);
+  }
+
+  @include m.hover-device {
+    &__next-link:hover &__next-arrow {
+      transform: rotate(v.$case-study-next-arrow-rotation) translateY(v.$case-study-next-hover-shift);
+    }
+  }
 }
