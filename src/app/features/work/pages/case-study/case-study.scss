@@ -1,0 +1,216 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+:host {
+  display: block;
+  background-color: v.$color-background;
+  color: v.$color-text;
+}
+
+.case-study {
+  @include m.content-width;
+  display: grid;
+  gap: v.$case-study-gap;
+  padding-top: v.$case-study-padding-top;
+  padding-bottom: v.$case-study-padding-bottom;
+
+  @include m.desktop {
+    padding-top: v.$case-study-padding-top-desktop;
+    padding-bottom: v.$case-study-padding-bottom-desktop;
+  }
+
+  &__head {
+    display: grid;
+    gap: v.$case-study-head-gap;
+  }
+
+  &__number {
+    @include m.label;
+    margin: 0;
+    color: v.$color-accent;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: v.$case-study-title-size;
+    line-height: v.$line-height-tight;
+    letter-spacing: v.$letter-spacing-hero;
+  }
+
+  &__intro {
+    max-width: v.$case-study-intro-max-width;
+    margin: 0;
+    font-family: v.$font-display;
+    font-size: v.$case-study-intro-size;
+    font-style: italic;
+    line-height: v.$line-height-list;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: v.$case-study-facts-column-gap;
+    margin: 0;
+    border-bottom: v.$border;
+
+    @include m.desktop {
+      grid-template-columns: repeat(4, 1fr);
+      border-top: v.$border;
+      border-bottom: none;
+    }
+  }
+
+  &__fact {
+    display: grid;
+    align-content: start;
+    gap: v.$case-study-fact-gap;
+    padding-block: v.$case-study-fact-padding-block;
+    border-top: v.$border;
+
+    @include m.desktop {
+      border-top: none;
+    }
+  }
+
+  &__label {
+    @include m.label;
+    color: v.$color-text-muted;
+  }
+
+  &__value {
+    margin: 0;
+  }
+
+  &__tech-list,
+  &__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tech-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__tech-item:not(:last-child)::after {
+    content: ',\00a0';
+  }
+
+  &__links {
+    display: grid;
+    justify-items: start;
+    gap: v.$case-study-links-gap;
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__figure--hero &__image {
+    aspect-ratio: v.$case-study-hero-ratio;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: v.$radius-image;
+    background-color: v.$case-study-image-background;
+  }
+
+  &__caption,
+  &__gallery-caption {
+    @include m.label;
+    display: flex;
+    justify-content: space-between;
+    gap: v.$case-study-caption-gap;
+  }
+
+  &__caption {
+    margin-top: v.$case-study-caption-gap;
+  }
+
+  &__caption-number {
+    color: v.$color-accent;
+  }
+
+  &__section {
+    display: grid;
+    gap: v.$case-study-section-gap;
+    padding-top: v.$case-study-section-padding-top;
+    border-top: v.$border-soft;
+
+    @include m.desktop {
+      grid-template-columns: 1fr 2fr;
+      column-gap: v.$case-study-column-gap;
+      align-items: start;
+    }
+  }
+
+  &__text,
+  &__gallery {
+    @include m.desktop {
+      grid-column: 2;
+    }
+  }
+
+  &__text {
+    max-width: v.$case-study-text-max-width;
+    margin: 0;
+  }
+
+  &__gallery-caption {
+    margin: 0;
+    color: v.$color-text-muted;
+
+    @include m.desktop {
+      display: none;
+    }
+  }
+
+  &__hint-mouse {
+    display: none;
+  }
+
+  @include m.hover-device {
+    &__hint-touch {
+      display: none;
+    }
+
+    &__hint-mouse {
+      display: inline;
+    }
+  }
+
+  &__gallery {
+    display: flex;
+    gap: v.$case-study-gallery-gap;
+    margin-inline-end: calc(-1 * #{v.$gutter-mobile});
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: v.$color-line transparent;
+
+    @include m.tablet {
+      margin-inline-end: calc(-1 * #{v.$gutter});
+    }
+
+    @include m.desktop {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: v.$case-study-gallery-max-width;
+      margin-inline-end: 0;
+      overflow-x: visible;
+    }
+  }
+
+  &__gallery &__figure {
+    flex: none;
+    width: v.$case-study-detail-width-mobile;
+
+    @include m.desktop {
+      width: auto;
+    }
+  }
+}

@@ -1,5 +1,100 @@
-<p>case-study works!</p>
+@if (currentProject(); as project) {
+  <article class="case-study" aria-labelledby="case-study__title">
+    <header class="case-study__head">
+      <p class="case-study__number">(Case study {{ projectNumber() | number: '2.0-0' }})</p>
+      <h1 class="case-study__title" id="case-study__title">{{ project.title }}</h1>
+      <p class="case-study__intro">{{ project.caseStudy.intro }}</p>
 
-{{ slug() }}
+      <dl class="case-study__facts">
+        <div class="case-study__fact">
+          <dt class="case-study__label">Role</dt>
+          <dd class="case-study__value">{{ project.caseStudy.role }}</dd>
+        </div>
+        <div class="case-study__fact">
+          <dt class="case-study__label">Stack</dt>
+          <dd class="case-study__value">
+            <ul class="case-study__tech-list">
+              @for (item of project.tech; track item) {
+                <li class="case-study__tech-item">{{ item }}</li>
+              }
+            </ul>
+          </dd>
+        </div>
+        <div class="case-study__fact">
+          <dt class="case-study__label">Timeline</dt>
+          <dd class="case-study__value">{{ project.caseStudy.timeline }}</dd>
+        </div>
+        <div class="case-study__fact">
+          <dt class="case-study__label">Links</dt>
+          <dd class="case-study__value">
+            <ul class="case-study__links">
+              <li>
+                <app-text-link [url]="project.liveUrl">Live preview</app-text-link>
+              </li>
+              <li>
+                <app-text-link [url]="project.githubUrl">GitHub</app-text-link>
+              </li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </header>
 
-{{ currentProject()?.tech }}
+    <figure class="case-study__figure case-study__figure--hero">
+      <img
+        class="case-study__image"
+        [src]="project.caseStudy.heroImage.src"
+        [alt]="project.caseStudy.heroImage.alt"
+      />
+      <figcaption class="case-study__caption">
+        <span class="case-study__caption-number">Fig. 01</span>
+        <span class="case-study__caption-text">
+          {{ project.caseStudy.heroImage.caption }}
+        </span>
+      </figcaption>
+    </figure>
+
+    <section class="case-study__section" aria-labelledby="challenge-title">
+      <app-section-header number="01" titleId="challenge-title">The challenge</app-section-header>
+      @for (paragraph of project.caseStudy.challenge; track $index) {
+        <p class="case-study__text">{{ paragraph }}</p>
+      }
+    </section>
+    <section class="case-study__section" aria-labelledby="approach-title">
+      <app-section-header number="02" titleId="approach-title">My approach</app-section-header>
+      @for (paragraph of project.caseStudy.approach; track $index) {
+        <p class="case-study__text">{{ paragraph }}</p>
+      }
+      <p class="case-study__gallery-caption">
+        <span>Fig. 02–04</span>
+        <span>
+          <span class="case-study__hint-touch">Swipe →</span>
+          <span class="case-study__hint-mouse">Scroll →</span>
+        </span>
+      </p>
+      <div class="case-study__gallery">
+        @for (image of project.caseStudy.detailImages; track image.src; let i = $index) {
+          <figure class="case-study__figure">
+            <img
+              class="case-study__image"
+              [src]="image.src"
+              [alt]="image.alt"
+              [style.aspect-ratio]="image.aspectRatio"
+              loading="lazy"
+            />
+            <figcaption class="case-study__caption">
+              <span class="case-study__caption-number">Fig. {{ i + 2 | number: '2.0-0' }}</span>
+              <span class="case-study__caption-text">{{ image.caption }}</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+    <section class="case-study__section" aria-labelledby="learned-title">
+      <app-section-header number="03" titleId="learned-title">What I learned</app-section-header>
+      @for (paragraph of project.caseStudy.learned; track $index) {
+        <p class="case-study__text">{{ paragraph }}</p>
+      }
+    </section>
+  </article>
+}
