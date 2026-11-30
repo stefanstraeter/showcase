@@ -41,13 +41,16 @@
   &__list {
     margin: 0;
     padding: 0;
-    border-bottom: v.$border-inverse;
     list-style: none;
   }
 
   &__item {
     padding-block: v.$work-row-padding-block;
     border-top: v.$border-inverse;
+
+    &:first-child {
+      border-top: none;
+    }
   }
 
   &__project {

@@ -42,7 +42,6 @@
 
   &__facts {
     margin: 0;
-    border-bottom: v.$border;
 
     @include m.desktop {
       grid-column: 2;
@@ -52,6 +51,10 @@
   &__fact {
     padding-block: v.$about-fact-padding-block;
     border-top: v.$border;
+
+    &:first-child {
+      border-top: none;
+    }
 
     @include m.tablet {
       display: grid;

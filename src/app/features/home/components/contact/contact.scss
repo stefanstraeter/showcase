@@ -71,6 +71,10 @@
     padding-block: v.$contact-group-padding-block;
     border-top: v.$border;
 
+    &:first-child {
+      border-top: none;
+    }
+
     @include m.desktop {
       display: grid;
       grid-template-columns: v.$contact-label-width 1fr;
