@@ -161,6 +161,9 @@
 
     @include m.desktop {
       grid-column: 2;
+      justify-self: end;
+      width: 100%;
+      max-width: v.$case-study-text-max-width;
     }
   }
 
