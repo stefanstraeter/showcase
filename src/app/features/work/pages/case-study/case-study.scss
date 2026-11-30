@@ -42,8 +42,7 @@
     margin: 0;
     font-family: v.$font-display;
     font-size: v.$case-study-intro-size;
-    font-style: italic;
-    line-height: v.$line-height-list;
+    line-height: v.$line-height-heading;
   }
 
   &__facts {
@@ -189,6 +188,7 @@
     display: flex;
     gap: v.$case-study-gallery-gap;
     margin-inline-end: calc(-1 * #{v.$gutter-mobile});
+    padding-bottom: v.$case-study-gallery-scroll-gap;
     overflow-x: auto;
     scrollbar-width: thin;
     scrollbar-color: v.$color-text-muted-inverse transparent;
@@ -202,6 +202,7 @@
       grid-template-columns: repeat(3, 1fr);
       max-width: v.$case-study-gallery-max-width;
       margin-inline-end: 0;
+      padding-bottom: 0;
       overflow-x: visible;
     }
   }
