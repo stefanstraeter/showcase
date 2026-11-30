@@ -5,6 +5,11 @@
   display: block;
   background-color: v.$color-background;
   color: v.$color-text;
+
+  &.footer--dark {
+    background-color: v.$color-background-inverse;
+    color: v.$color-text-inverse;
+  }
 }
 
 .footer {
@@ -154,4 +159,8 @@
       display: none;
     }
   }
+}
+
+:host(.footer--dark) .footer__bar::before {
+  border-top: v.$border-inverse;
 }

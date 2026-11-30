@@ -4,6 +4,10 @@
 :host {
   display: block;
   background-color: v.$color-background;
+
+  &.header--dark {
+    background-color: v.$color-background-inverse;
+  }
 }
 
 .header {
@@ -102,5 +106,13 @@
     color: v.$color-accent;
     grid-column: -2;
     justify-self: end;
+  }
+}
+
+:host(.header--dark) .header {
+  color: v.$color-text-inverse;
+
+  &::after {
+    border-bottom: v.$border-inverse;
   }
 }

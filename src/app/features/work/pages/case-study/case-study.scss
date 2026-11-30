@@ -3,8 +3,8 @@
 
 :host {
   display: block;
-  background-color: v.$color-background;
-  color: v.$color-text;
+  background-color: v.$color-background-inverse;
+  color: v.$color-text-inverse;
 }
 
 .case-study {
@@ -51,11 +51,11 @@
     grid-template-columns: repeat(2, 1fr);
     column-gap: v.$case-study-facts-column-gap;
     margin: 0;
-    border-bottom: v.$border;
+    border-bottom: v.$border-inverse;
 
     @include m.desktop {
       grid-template-columns: repeat(4, 1fr);
-      border-top: v.$border;
+      border-top: v.$border-inverse;
       border-bottom: none;
     }
   }
@@ -65,7 +65,7 @@
     align-content: start;
     gap: v.$case-study-fact-gap;
     padding-block: v.$case-study-fact-padding-block;
-    border-top: v.$border;
+    border-top: v.$border-inverse;
 
     @include m.desktop {
       border-top: none;
@@ -74,7 +74,7 @@
 
   &__label {
     @include m.label;
-    color: v.$color-text-muted;
+    color: v.$color-text-muted-inverse;
   }
 
   &__value {
@@ -118,6 +118,7 @@
     object-fit: cover;
     border-radius: v.$radius-image;
     background-color: v.$case-study-image-background;
+    border: v.$case-study-image-border;
   }
 
   &__caption,
@@ -140,7 +141,7 @@
     display: grid;
     gap: v.$case-study-section-gap;
     padding-top: v.$case-study-section-padding-top;
-    border-top: v.$border-soft;
+    border-top: v.$border-inverse;
 
     @include m.desktop {
       grid-template-columns: 1fr 2fr;
@@ -163,7 +164,7 @@
 
   &__gallery-caption {
     margin: 0;
-    color: v.$color-text-muted;
+    color: v.$color-text-muted-inverse;
 
     @include m.desktop {
       display: none;
@@ -190,7 +191,7 @@
     margin-inline-end: calc(-1 * #{v.$gutter-mobile});
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: v.$color-line transparent;
+    scrollbar-color: v.$color-text-muted-inverse transparent;
 
     @include m.tablet {
       margin-inline-end: calc(-1 * #{v.$gutter});

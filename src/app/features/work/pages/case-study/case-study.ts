@@ -37,11 +37,12 @@ export class CaseStudy implements OnDestroy {
   );
 
   /**
-   * Switches the layout to the minimal variant, keeps the footer label and the tab title
+   * Switches the layout to the minimal variant, and the dark theme, keeps the footer label and the tab title
    * in sync with the project title and shows the 404 page for an unknown slug.
    */
   constructor() {
     this.layoutVariant.current.set('minimal');
+    this.layoutVariant.theme.set('dark');
     effect(() => this.redirectIfUnknown());
     effect(() => {
       const projectTitle = this.currentProject()?.title;
@@ -78,10 +79,11 @@ export class CaseStudy implements OnDestroy {
   }
 
   /**
-   * Switches the layout back to its full variant when the case study is left.
+   * Switches the layout back to its full variant and the light theme when the case study is left.
    */
   ngOnDestroy(): void {
     this.layoutVariant.current.set('default');
+    this.layoutVariant.theme.set('light');
     this.layoutVariant.footerLabel.set('');
   }
 }

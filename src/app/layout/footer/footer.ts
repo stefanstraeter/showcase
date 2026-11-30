@@ -13,6 +13,7 @@ import { TextLink } from '@shared/components/text-link/text-link';
   selector: 'app-footer',
   styleUrl: './footer.scss',
   templateUrl: './footer.html',
+  host: { '[class.footer--dark]': 'layoutVariant.theme() === "dark"' },
 })
 export class Footer {
   protected readonly layoutVariant = inject(LayoutVariant);

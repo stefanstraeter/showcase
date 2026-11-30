@@ -17,6 +17,7 @@ import { TextLink } from '@shared/components/text-link/text-link';
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
+  host: { '[class.header--dark]': 'layoutVariant.theme() === "dark"' },
 })
 export class Header {
   protected readonly layoutVariant = inject(LayoutVariant);
