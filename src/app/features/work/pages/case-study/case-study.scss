@@ -49,7 +49,7 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     column-gap: v.$case-study-facts-column-gap;
-    margin: 0;
+    margin: v.$case-study-facts-margin-top 0 0;
     border-bottom: v.$border-inverse;
 
     @include m.desktop {
@@ -147,6 +147,11 @@
       column-gap: v.$case-study-column-gap;
       align-items: start;
     }
+
+    &:first-of-type {
+      padding-top: v.$case-study-first-section-padding-top;
+      border-top: none;
+    }
   }
 
   &__text,
@@ -226,75 +231,77 @@
     display: grid;
     gap: v.$case-study-next-gap;
     margin-top: v.$case-study-next-margin-top;
-  }
 
-  &__next-label {
-    @include m.label;
-    margin: 0;
-    color: v.$color-text-muted-inverse;
+    @include m.desktop {
+      grid-template-columns: auto 1fr;
+      align-items: end;
+    }
   }
 
   &__next-link {
     display: grid;
-    grid-template-columns: v.$case-study-next-number-width 1fr auto;
-    align-items: center;
-    column-gap: v.$case-study-next-column-gap;
-    padding-block: v.$case-study-next-padding-block;
-    border-top: v.$border-inverse;
-    border-bottom: v.$border-inverse;
+    justify-self: end;
+    justify-items: end;
+    gap: v.$case-study-next-link-gap;
     color: inherit;
     text-decoration: none;
 
     @include m.desktop {
-      grid-template-columns: v.$case-study-next-number-width-desktop 1fr auto;
-      column-gap: v.$case-study-next-column-gap-desktop;
+      grid-column: 2;
+      grid-row: 1;
+      grid-template-columns: auto auto;
+      justify-content: end;
+      align-items: center;
+      column-gap: v.$case-study-next-column-gap;
     }
   }
 
-  &__next-number {
-    @include m.display-number;
-    color: v.$color-accent;
+  &__next-image {
+    display: block;
+    width: v.$case-study-next-image-width-mobile;
+    aspect-ratio: v.$case-study-next-image-ratio;
+    object-fit: cover;
+    border: v.$case-study-image-border;
+    border-radius: v.$radius-image;
+    background-color: v.$case-study-image-background;
+
+    @include m.desktop {
+      width: v.$case-study-next-image-width;
+    }
   }
 
-  &__next-body {
+  &__next-text {
     display: grid;
+    justify-items: end;
+    gap: v.$case-study-next-text-gap;
+  }
+
+  &__next-label {
+    @include m.label;
+    color: v.$color-text-muted-inverse;
+  }
+
+  &__next-number {
+    color: v.$color-accent;
   }
 
   &__next-title {
     font-family: v.$font-display;
     font-size: v.$case-study-next-title-size;
     line-height: v.$line-height-heading;
+    letter-spacing: v.$letter-spacing-hero;
   }
 
-  &__next-subtitle {
-    color: v.$color-text-muted-inverse;
-  }
-
-  &__next-arrow {
-    width: v.$case-study-next-arrow-size;
-    height: v.$case-study-next-arrow-size;
-    color: v.$color-accent;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: v.$arrow-button-stroke-width;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transform: rotate(v.$case-study-next-arrow-rotation);
-    transition: transform v.$transition;
+  &__all-work {
+    @include m.label;
+    justify-self: start;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: v.$text-link-line-offset;
 
     @include m.desktop {
-      width: v.$case-study-next-arrow-size-desktop;
-      height: v.$case-study-next-arrow-size-desktop;
-    }
-  }
-
-  &__next-link:focus-visible &__next-arrow {
-    transform: rotate(v.$case-study-next-arrow-rotation) translateY(v.$case-study-next-hover-shift);
-  }
-
-  @include m.hover-device {
-    &__next-link:hover &__next-arrow {
-      transform: rotate(v.$case-study-next-arrow-rotation) translateY(v.$case-study-next-hover-shift);
+      grid-column: 1;
+      grid-row: 1;
     }
   }
 }

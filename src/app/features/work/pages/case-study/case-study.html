@@ -97,20 +97,22 @@
       }
     </section>
 
-    <nav class="case-study__next" aria-labelledby="next-title">
-      <p class="case-study__next-label" id="next-title">Next project</p>
+    <nav class="case-study__next" aria-label="Project navigation">
       @if (nextProject(); as next) {
         <a class="case-study__next-link" [routerLink]="['/work', next.slug]">
-          <span class="case-study__next-number">{{ nextProjectNumber() | number: '2.0-0' }}</span>
-          <span class="case-study__next-body">
+          <img class="case-study__next-image" [src]="next.screenshot" alt="" loading="lazy" />
+          <span class="case-study__next-text">
+            <span class="case-study__next-label">
+              Next project
+              <span class="case-study__next-number">({{ nextProjectNumber() | number: '2.0-0' }})</span>
+            </span>
             <span class="case-study__next-title">{{ next.title }}</span>
-            <span class="case-study__next-subtitle">{{ next.subtitle }}</span>
           </span>
-          <svg class="case-study__next-arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v17M5 13l7 7 7-7" />
-          </svg>
         </a>
       }
+      <a class="case-study__all-work" routerLink="/" fragment="work">
+        <span aria-hidden="true">←</span> All work
+      </a>
     </nav>
   </article>
 }
