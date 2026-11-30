@@ -258,7 +258,6 @@
       grid-template-columns: auto auto;
       justify-content: end;
       align-items: center;
-      column-gap: v.$case-study-next-column-gap;
     }
   }
 
@@ -270,6 +269,9 @@
     border: v.$case-study-image-border;
     border-radius: v.$radius-image;
     background-color: v.$case-study-image-background;
+    transition:
+      opacity v.$transition,
+      border-color v.$transition;
 
     @include m.desktop {
       width: v.$case-study-next-image-width;
@@ -292,10 +294,50 @@
   }
 
   &__next-title {
+    position: relative;
     font-family: v.$font-display;
     font-size: v.$case-study-next-title-size;
     line-height: v.$line-height-heading;
     letter-spacing: v.$letter-spacing-hero;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: calc(-1 * v.$text-link-line-offset);
+      left: 0;
+      height: v.$text-link-line-height;
+      background-color: v.$color-accent;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform v.$transition;
+    }
+  }
+
+  @include m.hover-device {
+    &__next-image {
+      opacity: v.$case-study-next-image-opacity;
+    }
+
+    &__next-link:hover &__next-image {
+      opacity: 1;
+      border-color: v.$case-study-next-image-border-color-hover;
+    }
+
+    &__next-link:hover &__next-title::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  &__next-link:focus-visible &__next-image {
+    opacity: 1;
+    border-color: v.$case-study-next-image-border-color-hover;
+  }
+
+  &__next-link:focus-visible &__next-title::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
   &__back {
