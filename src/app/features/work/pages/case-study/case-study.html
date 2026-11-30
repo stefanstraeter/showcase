@@ -66,7 +66,7 @@
         <p class="case-study__text">{{ paragraph }}</p>
       }
       <p class="case-study__gallery-caption">
-        <span>Fig. 02–04</span>
+        <span>Fig. 02–{{ project.caseStudy.detailImages.length + 1 | number: '2.0-0' }}</span>
         <span>
           <span class="case-study__hint-touch">Swipe →</span>
           <span class="case-study__hint-mouse">Scroll →</span>

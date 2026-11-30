@@ -186,6 +186,7 @@
 
   &__gallery {
     display: flex;
+    align-items: flex-start;
     gap: v.$case-study-gallery-gap;
     margin-inline-end: calc(-1 * #{v.$gutter-mobile});
     padding-bottom: v.$case-study-gallery-scroll-gap;
@@ -198,9 +199,7 @@
     }
 
     @include m.desktop {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      max-width: v.$case-study-gallery-max-width;
+      flex-wrap: wrap;
       margin-inline-end: 0;
       padding-bottom: 0;
       overflow-x: visible;
@@ -209,10 +208,17 @@
 
   &__gallery &__figure {
     flex: none;
-    width: v.$case-study-detail-width-mobile;
+    max-width: v.$case-study-detail-max-width-mobile;
 
     @include m.desktop {
-      width: auto;
+      max-width: 100%;
     }
+  }
+
+  &__gallery &__image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: v.$case-study-detail-max-height;
   }
 }
