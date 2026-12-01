@@ -7,6 +7,6 @@ import { Component, input } from '@angular/core';
   templateUrl: './icon-button.html',
 })
 export class IconButton {
-  label = input.required<string>();
-  icon = input<'menu' | 'close'>('menu');
+  readonly label = input.required<string>();
+  readonly icon = input<'menu' | 'close'>('menu');
 }

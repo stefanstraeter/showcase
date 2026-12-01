@@ -7,6 +7,6 @@ import { Component, input } from '@angular/core';
   templateUrl: './section-header.html',
 })
 export class SectionHeader {
-  number = input.required<string>();
-  titleId = input.required<string>();
+  readonly number = input.required<string>();
+  readonly titleId = input.required<string>();
 }

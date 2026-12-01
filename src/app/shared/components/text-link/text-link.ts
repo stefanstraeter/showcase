@@ -9,6 +9,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './text-link.html',
 })
 export class TextLink {
-  url = input<string>();
-  link = input<string>();
+  readonly url = input<string>();
+  readonly link = input<string>();
 }

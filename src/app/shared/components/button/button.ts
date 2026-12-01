@@ -9,9 +9,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './button.html',
 })
 export class Button {
-  variant = input<'light' | 'dark'>('light');
-  link = input<string>('/');
-  fragment = input<string | undefined>(undefined);
-  href = input<string | undefined>(undefined);
-  download = input<boolean>(false);
+  readonly variant = input<'light' | 'dark'>('light');
+  readonly link = input<string>('/');
+  readonly fragment = input<string | undefined>(undefined);
+  readonly href = input<string | undefined>(undefined);
+  readonly download = input<boolean>(false);
 }

@@ -12,8 +12,8 @@ import { TextLink } from '@shared/components/text-link/text-link';
   templateUrl: './legal-layout.html',
 })
 export class LegalLayout implements OnDestroy {
-  pageTitle = input.required<string>();
-  rows = input.required<LegalRow[]>();
+  readonly pageTitle = input.required<string>();
+  readonly rows = input.required<LegalRow[]>();
 
   protected readonly links: LegalLink[] = LEGAL_LINKS;
 

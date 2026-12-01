@@ -9,10 +9,10 @@ import { RouterLink } from '@angular/router';
   templateUrl: './arrow-button.html',
 })
 export class ArrowButton {
-  direction = input<'up' | 'down'>('down');
-  size = input<'small' | 'large'>('large');
-  link = input<string>();
-  label = input.required<string>();
-  fragment = input<string>();
-  pressed = output<void>();
+  readonly direction = input<'up' | 'down'>('down');
+  readonly size = input<'small' | 'large'>('large');
+  readonly link = input<string>();
+  readonly label = input.required<string>();
+  readonly fragment = input<string>();
+  readonly pressed = output<void>();
 }

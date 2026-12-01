@@ -22,8 +22,8 @@ export class MobileMenu {
   readonly links: MenuLink[] = MENU_LINKS;
   readonly externalLinks: ExternalLink[] = EXTERNAL_LINKS;
 
-  isOpen = input<boolean>(false);
-  closed = output<void>();
+  readonly isOpen = input<boolean>(false);
+  readonly closed = output<void>();
 
   /**
    * Registers an effect that syncs the native dialog with the isOpen input.
