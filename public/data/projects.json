@@ -214,5 +214,57 @@
         "Next time I would set up modules and the class structure at the start, check object types with instanceof instead of constructor.name, and restart the game by resetting its state instead of reloading the page."
       ]
     }
+  },
+  {
+    "slug": "showcase",
+    "title": "Showcase",
+    "subtitle": "My portfolio, designed and built from scratch: editorial typography, a token-based design system and a dark case study mode.",
+    "tech": ["Angular", "TypeScript", "SCSS"],
+    "githubUrl": "https://github.com/stefanstraeter/showcase",
+    "screenshot": "img/showcase/card.webp",
+    "caseStudy": {
+      "intro": "Showcase is the site you are looking at. I designed it myself and built it with Angular: large serif headlines, thin lines instead of boxes, small mono labels, and my own photographs.",
+      "role": "Design & Development",
+      "timeline": "3 weeks",
+      "heroImage": {
+        "src": "img/showcase/hero.webp",
+        "alt": "Dark work section of the portfolio with a numbered project list and a screenshot preview following the cursor",
+        "caption": "Work section with hover preview"
+      },
+      "detailImages": [
+        {
+          "src": "img/showcase/detail-01.webp",
+          "alt": "Hero on a phone with the headline “Frontend developer”, a portrait photo, my name and the tagline",
+          "caption": "Hero on mobile",
+          "aspectRatio": "738 / 1600"
+        },
+        {
+          "src": "img/showcase/detail-02.webp",
+          "alt": "Open mobile menu with large numbered serif links, GitHub and LinkedIn links and the local time",
+          "caption": "Mobile menu",
+          "aspectRatio": "738 / 1600"
+        },
+        {
+          "src": "img/showcase/detail-03.webp",
+          "alt": "Contact section on a phone with the question “Looking for a junior developer with an eye for design?”, the email address, social links and the CV button",
+          "caption": "Contact",
+          "aspectRatio": "738 / 1600"
+        }
+      ],
+      "challenge": [
+        "After eight years as a photographer, I wanted a portfolio that shows both sides: how I design and how I write code. A template would have been faster, but it would not have shown either.",
+        "The site had to feel like a printed magazine and still work on every screen. The hero had to fit exactly one screen at any size, the work section and case studies needed a dark theme, and everything had to be usable with a keyboard and a screen reader."
+      ],
+      "approach": [
+        "I started with the design system. All colors, sizes and spacings are SCSS tokens in two layers: raw values like sand-200 and roles like color-text. Components only use roles, so switching a section to dark meant changing roles, not rewriting styles. I rebuilt this system once halfway through, when the first version became hard to follow.",
+        "Header and footer change with the page: full on the home page, minimal on legal pages and case studies, dark on case studies. A small service holds this state as signals. Layout and color are kept separate on purpose, so any combination works.",
+        "The project data lives in one JSON file that both the work section and the case studies read. Numbers like (01) or Fig. 02 come from the order, not from the data, so adding a project means adding one entry."
+      ],
+      "learned": [
+        "Designing a system before building pages saves time later. Every new component was faster, because the decisions about color, size and spacing were already made.",
+        "Small details take the longest. The photo strip needed a custom scroll indicator, arrow buttons and keyboard support before it worked well for everyone. An arrow that iOS turned into an emoji, and a Sass warning about the slash in aspect ratios, taught me to test on real devices and read warnings carefully.",
+        "Next time I would plan the animations earlier. The headline reveal is still on my list."
+      ]
+    }
   }
 ]
