@@ -43,9 +43,11 @@
             </a>
 
             <ul class="work__links" (mouseenter)="hidePreview()">
-              <li>
-                <app-text-link [url]="project.liveUrl">Live preview</app-text-link>
-              </li>
+              @if (project.liveUrl) {
+                <li>
+                  <app-text-link [url]="project.liveUrl">Live preview</app-text-link>
+                </li>
+              }
               <li>
                 <app-text-link [url]="project.githubUrl">GitHub</app-text-link>
               </li>

@@ -58,7 +58,7 @@
     gap: v.$work-project-gap;
 
     @include m.desktop {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr v.$work-links-width;
       column-gap: v.$work-column-gap;
       align-items: center;
     }
@@ -148,6 +148,7 @@
     @include m.desktop {
       grid-area: subtitle;
       align-self: baseline;
+      max-width: v.$work-subtitle-max-width;
     }
   }
 
