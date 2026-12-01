@@ -5,7 +5,7 @@ export interface Project {
   title: string;
   subtitle: string;
   tech: string[];
-  liveUrl: string;
+  liveUrl?: string;
   githubUrl: string;
   screenshot: string;
   caseStudy: CaseStudyContent;
