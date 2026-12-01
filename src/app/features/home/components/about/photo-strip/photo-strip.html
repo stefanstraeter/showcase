@@ -7,7 +7,13 @@
     </span>
   </p>
 
-  <ul class="photo-strip__list">
+  <ul
+    #list
+    class="photo-strip__list"
+    tabindex="0"
+    aria-label="Photo strip, scroll with arrow keys"
+    (scroll)="updateScrollState()"
+  >
     @for (photo of photos; track $index) {
       <li class="photo-strip__item">
         <figure class="photo-strip__figure">
@@ -24,4 +30,27 @@
       </li>
     }
   </ul>
+
+  @if (isScrollable()) {
+    <div class="photo-strip__controls">
+      <span class="photo-strip__track" aria-hidden="true">
+        <span class="photo-strip__thumb" [style.--progress]="progress()"></span>
+      </span>
+
+      <span class="photo-strip__buttons">
+        <app-arrow-button
+          direction="left"
+          size="small"
+          label="Scroll photos left"
+          (pressed)="scrollPhotos('left')"
+        />
+        <app-arrow-button
+          direction="right"
+          size="small"
+          label="Scroll photos right"
+          (pressed)="scrollPhotos('right')"
+        />
+      </span>
+    </div>
+  }
 </section>

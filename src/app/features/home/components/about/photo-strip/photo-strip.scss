@@ -39,8 +39,11 @@
     margin-inline-start: v.$gutter-mobile;
     overflow-x: auto;
     list-style: none;
-    scrollbar-width: thin;
-    scrollbar-color: v.$color-line-soft transparent;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
 
     @include m.tablet {
       margin-inline-start: max(v.$gutter, calc((100% - v.$container-width) / 2 + v.$gutter));
@@ -49,6 +52,14 @@
 
   &__item {
     flex: none;
+
+    &:last-child {
+      padding-inline-end: v.$gutter-mobile;
+
+      @include m.tablet {
+        padding-inline-end: v.$gutter;
+      }
+    }
   }
 
   &__figure {
@@ -63,6 +74,7 @@
 
   &__figcaption {
     @include m.label;
+    contain: inline-size;
     display: flex;
     justify-content: space-between;
     gap: v.$photo-strip-figcaption-gap;
@@ -71,6 +83,39 @@
 
   &__number {
     color: v.$color-accent;
+  }
+
+  &__controls {
+    @include m.content-width;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: v.$photo-strip-controls-min-height;
+    margin-top: v.$photo-strip-track-gap;
+  }
+
+  &__buttons {
+    display: none;
+
+    @include m.hover-device {
+      display: flex;
+    }
+  }
+
+  &__track {
+    position: relative;
+    display: block;
+    width: v.$photo-strip-track-width;
+    height: v.$photo-strip-track-height;
+    background-color: v.$photo-strip-track-color;
+  }
+
+  &__thumb {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--progress) * (100% - v.$photo-strip-thumb-width));
+    width: v.$photo-strip-thumb-width;
+    background-color: v.$photo-strip-thumb-color;
   }
 
   &__image {
