@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 // ==========================================================================
 // PRIMITIVES
 // ==========================================================================
@@ -199,11 +201,11 @@ $footer-link-min-size: 1.75rem;
 $hero-gap: $space-l;
 $hero-caption-gap: $space-xs;
 $hero-photo-width-mobile: 84%;
-$hero-photo-ratio-mobile: 5 / 4;
+$hero-photo-ratio-mobile: list.slash(5, 4);
 $hero-padding-block: $space-l;
 $hero-padding-block-desktop: $space-xl;
 $hero-photo-width-desktop: calc(#{$text-hero-desktop} * 5);
-$hero-photo-ratio-desktop: 7 / 3;
+$hero-photo-ratio-desktop: list.slash(7, 3);
 $hero-photo-position: center 25%;
 
 // Tools
@@ -233,7 +235,7 @@ $work-column-gap: $space-xl;
 $work-number-width: 4rem;
 $work-row-padding-block: $space-l;
 $work-hover-shift: $space-m;
-$work-screenshot-ratio: 3 / 2;
+$work-screenshot-ratio: list.slash(3, 2);
 $work-screenshot-border: 1px solid $color-text-inverse;
 $work-preview-width: 22rem;
 $work-preview-z-index: 99;
@@ -293,7 +295,7 @@ $case-study-fact-padding-block: $space-s;
 $case-study-fact-gap: $space-xs;
 $case-study-links-gap: $space-xs;
 $case-study-caption-gap: $space-xs;
-$case-study-hero-ratio: 16 / 9;
+$case-study-hero-ratio: list.slash(16, 9);
 $case-study-image-background: $color-line-inverse;
 $case-study-image-border: $border-inverse;
 $case-study-section-padding-top: $case-study-gap;
