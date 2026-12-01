@@ -41,12 +41,28 @@
     transform: rotate(180deg);
   }
 
+  &--left &__icon {
+    transform: rotate(90deg);
+  }
+
+  &--right &__icon {
+    transform: rotate(-90deg);
+  }
+
   &--down:focus-visible &__icon {
     transform: translateY(v.$arrow-button-hover-shift);
   }
 
   &--up:focus-visible &__icon {
     transform: rotate(180deg) translateY(v.$arrow-button-hover-shift);
+  }
+
+  &--left:focus-visible &__icon {
+    transform: rotate(90deg) translateY(v.$arrow-button-hover-shift);
+  }
+
+  &--right:focus-visible &__icon {
+    transform: rotate(-90deg) translateY(v.$arrow-button-hover-shift);
   }
 
   @include m.hover-device {
@@ -56,6 +72,5 @@
 
     &--up:hover &__icon {
       transform: rotate(180deg) translateY(v.$arrow-button-hover-shift);
-    }
-  }
+    }  }
 }

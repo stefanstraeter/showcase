@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './arrow-button.html',
 })
 export class ArrowButton {
-  readonly direction = input<'up' | 'down'>('down');
+  readonly direction = input<'up' | 'down' | 'left' | 'right'>('down');
   readonly size = input<'small' | 'large'>('large');
   readonly link = input<string>();
   readonly label = input.required<string>();
