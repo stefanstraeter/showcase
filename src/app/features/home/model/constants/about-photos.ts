@@ -28,7 +28,7 @@ export const ABOUT_PHOTOS: AboutPhoto[] = [
   {
     ratio: '3 / 4',
     alt: 'Wind-sculpted snow ridge casting a long shadow, with mountains and clouds behind',
-    caption: 'Wind-sculpted snow',
+    caption: 'Cornice',
     src: 'img/photo-strip/06-snow.webp',
   },
   {
