@@ -28,9 +28,11 @@
           <dt class="case-study__label">Links</dt>
           <dd class="case-study__value">
             <ul class="case-study__links">
-              <li>
-                <app-text-link [url]="project.liveUrl">Live preview</app-text-link>
-              </li>
+              @if (project.liveUrl) {
+                <li>
+                  <app-text-link [url]="project.liveUrl">Live preview</app-text-link>
+                </li>
+              }
               <li>
                 <app-text-link [url]="project.githubUrl">GitHub</app-text-link>
               </li>
