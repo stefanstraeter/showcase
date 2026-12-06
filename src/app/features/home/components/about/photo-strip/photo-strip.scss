@@ -51,8 +51,6 @@
   }
 
   &__item {
-    flex: none;
-
     &:last-child {
       padding-inline-end: v.$gutter-mobile;
 
