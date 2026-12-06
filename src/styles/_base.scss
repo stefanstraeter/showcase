@@ -3,3 +3,7 @@
 body {
   background-color: v.$color-body;
 }
+
+body.body--dark {
+  background-color: v.$color-body-inverse;
+}
